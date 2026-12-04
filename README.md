@@ -197,7 +197,7 @@ spring:
   datasource:
     url: jdbc:h2:mem:erwachen
     username: sa
-    password: ${SPRING_DATASOURCE_PASSWORD:}
+    # password: set SPRING_DATASOURCE_PASSWORD in the environment (no value in the file)
 ```
 
 **Production (PostgreSQL)**:
