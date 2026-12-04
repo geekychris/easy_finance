@@ -58,9 +58,8 @@ A comprehensive Spring Boot application with Vaadin Flow UI for personal finance
 
 3. **Access the application**:
    - Open your browser and navigate to: `http://localhost:8080`
-   - Login credentials:
-     - **Admin**: username: `admin`, password: `admin123`
-     - **User**: username: `user`, password: `user123`
+   - Set `APP_ADMIN_USERNAME` and `APP_ADMIN_PASSWORD` before starting (see `.env.example`).
+     If unset, no account exists and login is disabled.
 
 ### Development Database Access
 
@@ -68,7 +67,7 @@ The application uses an in-memory H2 database for development. You can access th
 - URL: `http://localhost:8080/h2-console`
 - JDBC URL: `jdbc:h2:mem:erwachen`
 - Username: `sa`
-- Password: `password`
+- Password: the value of `SPRING_DATASOURCE_PASSWORD` (empty if unset)
 
 ## Application Structure
 
@@ -156,10 +155,10 @@ The application automatically creates sample data on startup:
 - **Vaadin Security**: Integrated with Spring Security
 - **Role-based Access**: Admin and User roles (currently both have full access)
 
-### Default Users
+### Initial Admin
 
-- **Admin User**: `admin` / `admin123` (ADMIN, USER roles)
-- **User**: `user` / `user123` (USER role)
+There are no built-in accounts. The initial admin (ADMIN, USER roles) is created from
+`APP_ADMIN_USERNAME` and `APP_ADMIN_PASSWORD`; if either is unset no user is created.
 
 ## Features in Detail
 
@@ -198,7 +197,7 @@ spring:
   datasource:
     url: jdbc:h2:mem:erwachen
     username: sa
-    password: password
+    password: ${SPRING_DATASOURCE_PASSWORD:}
 ```
 
 **Production (PostgreSQL)**:
