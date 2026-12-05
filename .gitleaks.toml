@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test-only placeholder values"
+paths = ['''src/test/''']
